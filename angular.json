@@ -8,7 +8,10 @@
       "schematics": {},
       "root": "",
       "sourceRoot": "src",
-      "prefix": "app",
+      "prefix": "",
+      "i18n": {
+        "sourceLocale": "es"  
+      },
       "architect": {
         "build": {
           "builder": "@angular/build:application",
@@ -88,5 +91,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

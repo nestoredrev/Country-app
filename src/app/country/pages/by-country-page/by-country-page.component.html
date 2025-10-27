@@ -1,0 +1,22 @@
+<country-search-input 
+    (searchValue)="query.set($event)"
+    [placeholder]="'Buscar por país'"
+    [initialValue]="query()" 
+/>
+
+<!-- @if ( countryResource.error() ) {
+<h3>{{ countryResource.error()?.message }}</h3>
+}@if( countryResource.hasValue() ) {
+    <country-list [countries]="countryResource.value()!"></country-list>
+} -->
+
+<!-- 
+    Con ese entrada hay un bug con la version 20 de angular
+    [errorMessage]="countryResource.error()"
+-->
+<country-list 
+    [countries]="countryResource.value() ?? []"
+    [isEmpthy]="countryResource.value()?.length === 0"
+    [isLoading]="countryResource.isLoading()"
+    [errorMessage]="countryResource.error()">
+</country-list>

@@ -1,0 +1,13 @@
+@if (countryResource.error()) {
+
+    <not-found />
+
+}
+
+@if (countryResource.isLoading()) {
+    <loading />
+}
+
+@if ( countryResource.hasValue() ) {
+    <country-information [countryInfo]="countryResource.value()!"/>
+}

@@ -1,0 +1,84 @@
+<div class="overflow-x-auto">
+    <table class="table">
+        <!-- head -->
+        <thead>
+            <tr>
+                <th>
+                    <label>
+                        <input type="checkbox" class="checkbox" />
+                    </label>
+                </th>
+                <th>#</th>
+                <th>ícono</th>
+                <th>Bandera</th>
+                <th>Nombre</th>
+                <th>Capital</th>
+                <th>Población</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (country of countries(); track country.cca2; let i = $index) {
+                <tr>
+                    <th>
+                        <label>
+                            <input type="checkbox" class="checkbox" />
+                        </label>
+                    </th>
+                    <td>{{ i + 1 }}</td>
+                    <td>
+                        <div class="w-5">
+                            <img [src]="country.flagSvg"
+                                [alt]="country.name" />
+                        </div>
+                    </td>
+                    <td>
+                        <div class="w-10">
+                            <img [src]="country.flagSvg"
+                                [alt]="country.name" />
+                        </div>
+                    </td>
+                    <td>{{ country.name }}</td>
+                    <td>{{ country.capital }}</td>
+                    <td>
+                        <span class="badge badge-secondary">
+                            {{ country.population | number }}
+                        </span>
+                    </td>
+                    <td>
+                        <a 
+                            [routerLink]="['/country/by', country.cca2]"
+                            class="btn link-primary cursor-pointer">
+                            Más infromación
+                        </a>
+                    </td>
+                </tr>
+            }
+            <!--  -->
+            @if( errorMessage() ){
+                <tr>
+                    <td colspan="8" class="text-center">
+                        <!-- Posible bug con la version 20 de angular -->
+                        {{ errorMessage() }}
+                    </td>
+                </tr>
+            }
+            <!--  -->
+            @if( isEmpthy() && !isLoading() ){
+                <tr>
+                    <td colspan="8" class="text-center">
+                        No se han encotrado resultados
+                    </td>
+                </tr>
+            }
+            <!--  -->
+            @if( isLoading() ){
+                <tr>
+                    <td colspan="8" class="text-center">
+                        Cargando...
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,40 @@
+<section class="stats shadow">
+  <div class="stat place-items-center">
+    <div class="stat-title">Población</div>
+    <div class="stat-value">{{ countryInfo().population | number }}</div>
+    <div class="stat-desc">{{ currentYear() }}</div>
+  </div>
+
+  <div class="stat place-items-center">
+    <div class="stat-title">Nombre</div>
+    <div class="stat-value text-secondary">{{ countryInfo().name }}</div>
+    <div class="stat-desc text-secondary">{{ countryInfo().capital }}</div>
+  </div>
+
+  <div class="stat place-items-center">
+    <div class="stat-title">Subregion</div>
+    <div class="stat-value">{{ countryInfo().subRegion }}</div>
+    <div class="stat-desc">{{ countryInfo().region }}</div>
+  </div>
+<div class="stat place-items-center">
+    <div class="stat-title">Bandera</div>
+    <div class="stat-value w-10">
+        <img [src]="countryInfo().flagSvg" [alt]="countryInfo().name">
+    </div>
+    <div class="stat-desc">{{ countryInfo().name }}</div>
+  </div>
+</section>
+
+<figure class="diff aspect-16/9 w-3/6" tabindex="0">
+  <div class="diff-item-1" role="img" tabindex="0">
+    <img [alt]="countryInfo().name" 
+         [src]="countryInfo().flagSvg" />
+  </div>
+  <div class="diff-item-2" role="img">
+    <img
+      [alt]="countryInfo().name"
+      [src]="countryInfo().flagSvg"
+      class="blur brightness-75" />
+  </div>
+  <div class="diff-resizer"></div>
+</figure>
